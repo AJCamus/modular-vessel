@@ -91,14 +91,14 @@ Per node: 16 PWM channels from one PCA9685 (~$3), 32 with two stacked. System to
 | Part | Role | Rough price |
 |---|---|---|
 | Raspberry Pi 4 (owned) | Vessel / central unit | $0 |
-| Seeed XIAO ESP32S3 Sense | Appendage node (car chassis) — auxiliary brain | ~$18.90 |
+| Seeed XIAO ESP32S3 Sense | Appendage node (car chassis) — auxiliary brain | BOUGHT Nov 30 — $27 with shipping |
 | PCA9685 16-ch PWM board | Servo/ESC driver | ~$3 |
-| UBEC 5 V / 5 A | Servo power | ~$4–8 |
-| UBEC 5 V / 3 A | Logic power | ~$4 |
+| UBEC 5 V / 5 A | Servo power | OWNED — $0 (Aaron's BECs, incl. one on the car) |
+| UBEC 5 V / 3 A | Logic power | OWNED — $0 (Aaron's BECs) |
 | TJA1050 CAN transceiver ×2 | CAN physical layer (vessel side + node side) | ~$2 |
 | Twisted pair + 120 Ω resistors | CAN bus | ~$2 |
 | Connectors, case, kill switch | Box hardware | ~$5–10 |
-| **Total v0** | | **~$39–48** |
+| **Remaining v0 buy** | | **~$14–20** |
 
 Per additional appendage node: XIAO ESP32S3 Sense (~$18.90) + PCA9685 if needed (~$3) + transceiver (~$1) ≈ **~$23 per appendage**. Every node carries its own camera, mic, and SD card — the head's Sense is the vessel's second set of eyes.
 
