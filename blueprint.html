@@ -146,9 +146,9 @@ section{margin-top:28px}
   </header>
 
   <div class="stats" aria-label="Key figures">
-    <div class="stat"><b>$13.90</b><span>Per Sense node brain</span></div>
-    <div class="stat"><b>~$18</b><span>Per appendage, complete*</span></div>
-    <div class="stat"><b>$34–43</b><span>v0 system total in spec</span></div>
+    <div class="stat"><b>$18.90</b><span>Per Sense node brain</span></div>
+    <div class="stat"><b>~$23</b><span>Per appendage, complete*</span></div>
+    <div class="stat"><b>$39–48</b><span>v0 system total in spec</span></div>
     <div class="stat"><b>1 dock</b><span>Same connector, every limb</span></div>
   </div>
   <p class="mono" style="font-size:11px;color:var(--muted);margin:8px 2px 0">* NODE + PCA9685 PWM DRIVER + CAN TRANSCEIVER, PER SPEC REV 0.2. PRICES ARE THE SPEC'S FIGURES, NOT A LIVE QUOTE.</p>
@@ -214,7 +214,7 @@ section{margin-top:28px}
       <div class="card node-diagram">
         <h3 style="margin:0 0 6px;font-family:'Barlow Condensed';font-size:26px;text-transform:uppercase">Anatomy of one appendage node</h3>
         <div class="node-stack">
-          <div class="node-row"><div class="num">01</div><div><h3>XIAO ESP32S3 Sense — the local brain</h3><p>ESP32-S3, 8 MB flash + 8 MB PSRAM, camera, microphone, microSD slot. About $13.90. It runs the limb locally — balance, grip force, aim — at limb speed, not cloud speed.</p></div></div>
+          <div class="node-row"><div class="num">01</div><div><h3>XIAO ESP32S3 Sense — the local brain</h3><p>ESP32-S3, 8 MB flash + 8 MB PSRAM, camera, microphone, microSD slot. About $18.90. It runs the limb locally — balance, grip force, aim — at limb speed, not cloud speed.</p></div></div>
           <div class="node-row"><div class="num">02</div><div><h3>SD card — the skill card lives here</h3><p>The node's learned tricks ride on its own SD card. Unplug a trained grabber arm, plug it into a different body, and it brings its skills with it. Skills survive the move; only tool access changes.</p></div></div>
           <div class="node-row"><div class="num">03</div><div><h3>PCA9685 — the muscle driver</h3><p>16-channel PWM board drives the servos and motors for that limb only. One board per appendage keeps wiring short and faults contained to one limb.</p></div></div>
           <div class="node-row"><div class="num">04</div><div><h3>CAN transceiver — the nerve</h3><p>Daisy-chainable, noise-resistant bus wiring — the same family of bus cars use. A chewed or loose wire takes out one segment, not the whole creature.</p></div></div>
@@ -281,7 +281,7 @@ section{margin-top:28px}
           <div><b id="tCost">$0</b><span>Appendage est.*</span></div>
           <div><b id="tNodes">0</b><span>Node brains</span></div>
         </div>
-        <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0">* Rough build estimate per appendage including its ~$18 node stack plus the appendage hardware. For planning the build, not a shop quote. If you over-fill the docks, the builder warns you — swap, don't force it.</p>
+        <p style="font-size:12.5px;color:var(--muted);margin:12px 0 0">* Rough build estimate per appendage including its ~$23 node stack plus the appendage hardware. For planning the build, not a shop quote. If you over-fill the docks, the builder warns you — swap, don't force it.</p>
         <div id="dockWarn" style="display:none;margin-top:10px;background:#FFF1E6;color:#7A2E00;border:1px solid #FF5C1A;padding:10px;font-size:14px;font-weight:600">⚠ More appendages than docks on this vessel. Remove one, or pick the Cat for more docks.</div>
       </aside>
     </div>
@@ -316,7 +316,7 @@ var APPS=[
  {id:"toolhand",name:"Tool-Changer Hand",cat:"work",icon:"🔧",desc:"Swappable end-effectors — driver, hook, magnet, pen. One arm dock, many jobs, each tool announces itself.",tools:"hand.swap(tool) · hand.use()",cost:38,vessels:["torso","car"]},
  {id:"cargo",name:"Cargo Bed / Tow Hitch",cat:"work",icon:"📦",desc:"Carry samples, parts, or the other robot's battery home. Load sensing on the node reports weight as it goes.",tools:"cargo.weight() · hitch.lock()",cost:20,vessels:["car","cat"]},
  {id:"lamp",name:"Work Lamp + Magnifier Mast",cat:"work",icon:"💡",desc:"Bright, aimable light for bench and field work. Doubles as the torso's reading lamp.",tools:"lamp.aim() · lamp.set(level)",cost:21,vessels:["torso","car","cat"]},
- {id:"sensehead",name:"Sense Head",cat:"research",icon:"👁️",desc:"The Sense node's camera + mic as a proper head: look, listen, and track. The default head for cat and torso.",tools:"head.track() · mic.listen() · cam.see()",cost:18,vessels:["cat","torso","car"]},
+ {id:"sensehead",name:"Sense Head",cat:"research",icon:"👁️",desc:"The Sense node's camera + mic as a proper head: look, listen, and track. The default head for cat and torso.",tools:"head.track() · mic.listen() · cam.see()",cost:19,vessels:["cat","torso","car"]},
  {id:"envprobe",name:"Environment Probe",cat:"research",icon:"🌡️",desc:"Temperature, humidity, and air sensing on a deployable stalk — the same idea as the MCP verification boards, made mobile.",tools:"probe.read() · probe.log(interval)",cost:25,vessels:["car","cat","torso"]},
  {id:"soilprobe",name:"Soil & Sample Probe",cat:"research",icon:"🌱",desc:"Push-in soil moisture / pH probe plus a sample tray. Built for garden and field runs — a Firefly Junction natural.",tools:"soil.read() · tray.collect(slot)",cost:27,vessels:["car","torso"]},
  {id:"tof",name:"ToF Scanner Turret",cat:"research",icon:"📡",desc:"Time-of-flight distance scanning for mapping a room, a track, or a garden bed. Builds the map on the node, sends the summary up.",tools:"scan.sweep() · scan.map()",cost:34,vessels:["car","cat","torso"]}
