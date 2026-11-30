@@ -96,9 +96,9 @@ Per node: 16 PWM channels from one PCA9685 (~$3), 32 with two stacked. System to
 | UBEC 5 V / 5 A | Servo power | OWNED — $0 (Aaron's BECs, incl. one on the car) |
 | UBEC 5 V / 3 A | Logic power | OWNED — $0 (Aaron's BECs) |
 | TJA1050 CAN transceiver ×2 | CAN physical layer (vessel side + node side) | ~$2 |
-| Twisted pair + 120 Ω resistors | CAN bus | ~$2 |
+| Twisted pair + 120 Ω resistors | CAN bus | OWNED (wire) — $0 (Aaron's 18 AWG 5-conductor + copper strand; resistors TBD) |
 | Connectors, case, kill switch | Box hardware | ~$5–10 |
-| **Remaining v0 buy** | | **~$14–20** |
+| **Remaining v0 buy** | | **~$12–18** |
 
 Per additional appendage node: XIAO ESP32S3 Sense (~$18.90) + PCA9685 if needed (~$3) + transceiver (~$1) ≈ **~$23 per appendage**. Every node carries its own camera, mic, and SD card — the head's Sense is the vessel's second set of eyes.
 
