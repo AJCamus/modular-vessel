@@ -31,7 +31,7 @@ A node owns its motors, its sensors, and its calibration. It advertises what it 
 
 | Node | Price | Strengths | Notes |
 |---|---|---|---|
-| **Seeed XIAO ESP32S3 Sense** | ~$13.90 | ESP32-S3R8, 8MB flash + 8MB PSRAM, WiFi/BLE, native CAN (TWAI), camera + digital mic + microSD on a detachable expansion board, 21 × 17.8 mm | **The pick (Nov 30).** Every appendage gets one — arm, leg, head. Its own eyes, ears, and memory. |
+| **Seeed XIAO ESP32S3 Sense** | ~$18.90 | ESP32-S3R8, 8MB flash + 8MB PSRAM, WiFi/BLE, native CAN (TWAI), camera + digital mic + microSD on a detachable expansion board, 21 × 17.8 mm | **The pick (Nov 30).** Every appendage gets one — arm, leg, head. Its own eyes, ears, and memory. |
 | **RP2040 (Pico)** | ~$4 ($6 W) | PIO = perfect servo timing, most deterministic | Needs an MCP2515 chip (~$2) for CAN. Alternative when timing precision matters most. |
 
 **Rule:** one node per appendage. A hand is a node. An arm is a node. A car chassis is a node. Each node gets its own PCA9685 if it needs more than ~8 PWM channels.
@@ -91,16 +91,16 @@ Per node: 16 PWM channels from one PCA9685 (~$3), 32 with two stacked. System to
 | Part | Role | Rough price |
 |---|---|---|
 | Raspberry Pi 4 (owned) | Vessel / central unit | $0 |
-| Seeed XIAO ESP32S3 Sense | Appendage node (car chassis) — auxiliary brain | ~$13.90 |
+| Seeed XIAO ESP32S3 Sense | Appendage node (car chassis) — auxiliary brain | ~$18.90 |
 | PCA9685 16-ch PWM board | Servo/ESC driver | ~$3 |
 | UBEC 5 V / 5 A | Servo power | ~$4–8 |
 | UBEC 5 V / 3 A | Logic power | ~$4 |
 | TJA1050 CAN transceiver ×2 | CAN physical layer (vessel side + node side) | ~$2 |
 | Twisted pair + 120 Ω resistors | CAN bus | ~$2 |
 | Connectors, case, kill switch | Box hardware | ~$5–10 |
-| **Total v0** | | **~$34–43** |
+| **Total v0** | | **~$39–48** |
 
-Per additional appendage node: XIAO ESP32S3 Sense (~$13.90) + PCA9685 if needed (~$3) + transceiver (~$1) ≈ **~$18 per appendage**. Every node carries its own camera, mic, and SD card — the head's Sense is the vessel's second set of eyes.
+Per additional appendage node: XIAO ESP32S3 Sense (~$18.90) + PCA9685 if needed (~$3) + transceiver (~$1) ≈ **~$23 per appendage**. Every node carries its own camera, mic, and SD card — the head's Sense is the vessel's second set of eyes.
 
 ## 9. Build order
 
