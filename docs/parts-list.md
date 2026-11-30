@@ -14,7 +14,7 @@ Aaron's stash: several quadcopters incl. DJI FPV + 2× BetaFPV Pavo20 (2-inch, D
 | **Receivers** (ELRS / DJI link via O3) | Radio control input | SBUS out to the box. One wire, 16 channels. |
 | **DJI O3 Air Units** (camera + VTX) | FPV driving view | Gives a live HD driving view to DJI goggles while the vessel drives. See the honest note below — the O3 camera does NOT feed the Pi directly. |
 | **Motors + ESCs** (Pavo20 1103s, 12A AIO ESCs) | Spare drive / small actuators | Small motors suit a gripper, a gimbal, or a tiny secondary vehicle. Not main drive for the 4x4. |
-| **Batteries** (Pavo20 2S, DJI FPV 4S) | Box power / bench testing | 2S is handy for bench-testing the box. 4S runs the crawler side through a UBEC. Check cell health before trusting old packs. |
+| **Batteries** (Pavo20 2S, DJI FPV 4S, 18650s + LiPos) | Box power / bench testing | 2S is handy for bench-testing the box. 4S runs the crawler side through a BEC. Aaron builds packs from his 18650s and LiPos. Check cell health before trusting old packs. |
 | **Frames, standoffs, hardware** | Mounting | Carbon plates and standoffs are perfect box-mounting stock on the roll cage. |
 | **Propellers** | — | Leave them off. This is a ground robot now. |
 
@@ -25,15 +25,15 @@ The O3 camera + video link is a closed DJI system: video goes to DJI goggles, no
 
 | Part | Role | Rough price | Buy if... |
 |---|---|---|---|
-| Seeed XIAO ESP32S3 Sense | Appendage node (car chassis) — auxiliary brain | ~$18.90 | Don't already have one in the bins. |
+| Seeed XIAO ESP32S3 Sense | Appendage node (car chassis) — auxiliary brain | BOUGHT Nov 30 — $27 with shipping (Seeed) | — |
 | PCA9685 16-ch PWM board | Servo/ESC driver | ~$3 | Not in the bins. |
-| UBEC 5 V / 5 A | Servo power | ~$4–8 | No spare UBEC. |
-| UBEC 5 V / 3 A | Logic power | ~$4 | No spare. |
+| UBEC 5 V / 5 A | Servo power | OWNED — $0 | Aaron has multiple BECs, incl. one on the RC car. |
+| UBEC 5 V / 3 A | Logic power | OWNED — $0 | Covered by Aaron's BECs. |
 | TJA1050 CAN transceiver ×2 | CAN physical layer | ~$2 | Not in the bins. |
 | Twisted pair wire + 120 Ω resistors | CAN bus | ~$2 | — |
 | Kill switch (latching, panel-mount) | Safety | ~$2–3 | Don't have a spare. |
 | Connectors, case, standoffs | Box hardware | ~$5–10 | Raid the quad frames first. |
-| **Typical v0 buy total** | | **~$39–48** | Less if the bins deliver. |
+| **Remaining v0 buy** | | **~$14–20** | At rough prices. Verified checkout prices (Nov 30): budget lane rest ~$39 list / ~$34 welcome-deal; fast lane rest ~$59. Power: Aaron's own BECs + 18650/LiPo packs — no UBEC purchase. |
 
 ## ALREADY OWNED (no buy)
 
@@ -41,6 +41,9 @@ The O3 camera + video link is a closed DJI system: video goes to DJI goggles, no
 - Little RV 4x4 crawler — v0 vehicle.
 - ESCs, servos, motors — Aaron's existing stock.
 - FPV quads (above) — FCs, receivers, O3 units, batteries, hardware.
+- BECs (multiple, incl. one on the RC car) — 5V servo + logic power, no UBEC purchase.
+- 18650 cells + LiPos — battery packs for the box, built by Aaron.
+- Seeed XIAO ESP32S3 Sense — bought Nov 30, $27 with shipping, on its way.
 
 ## AUDIO + SENSORS — the full little robot
 
@@ -76,7 +79,7 @@ These turn the crawler from a remote-control car into a robot that hears, speaks
 
 1. **Bin raid** — pull FCs, receivers, batteries, hardware. Test the FCs over USB (Betaflight Configurator) and check battery health.
 2. **Buy the v0 gaps** — whatever the bins didn't cover.
-3. **Build the box** — XIAO ESP32S3 Sense + PCA9685 + UBECs + kill switch on the roll cage.
+3. **Build the box** — XIAO ESP32S3 Sense + PCA9685 + Aaron's BECs + kill switch on the roll cage.
 4. **Phone UI first** — WiFi manual drive, then autonomous.
 5. **Add the radio + FC sensor node** once the phone loop works.
 6. **Audio + distance sensors** — the robot gets ears, a voice, and obstacle sense.
