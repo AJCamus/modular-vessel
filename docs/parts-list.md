@@ -31,9 +31,9 @@ The O3 camera + video link is a closed DJI system: video goes to DJI goggles, no
 | UBEC 5 V / 3 A | Logic power | OWNED — $0 | Covered by Aaron's BECs. |
 | TJA1050 CAN transceiver ×2 | CAN physical layer | ~$2 | Not in the bins. |
 | Twisted pair wire + 120 Ω resistors | CAN bus | OWNED (wire) — $0 | Aaron has plenty of wire: 18 AWG 5-conductor + copper strand. 120 Ω resistors still to confirm in the bins (~$5 for 100 if not). |
-| Kill switch (latching, panel-mount) | Safety | ~$2–3 | Don't have a spare. |
+| Kill switch (latching, panel-mount) | Safety | OWNED — $0 | Aaron has switches, high-amp to small and tiny. |
 | Connectors, case, standoffs | Box hardware | ~$5–10 | Raid the quad frames first. |
-| **Remaining v0 buy** | | **~$12–18** | At rough prices. Verified checkout prices (Nov 30): budget lane rest ~$27 list / ~$22 welcome-deal; fast lane rest ~$47. Power: Aaron's own BECs + 18650/LiPo packs — no UBEC purchase. |
+| **Remaining v0 buy** | | **~$7–9** | At rough prices — just the PCA9685 + TJA1050s (+ ~$5 resistors if not in the bins). Verified checkout prices (Nov 30): budget rest ~$10 list / ~$5 welcome-deal; fast rest ~$27. Aaron is checking his own channel for these. |
 
 ## ALREADY OWNED (no buy)
 
@@ -44,6 +44,7 @@ The O3 camera + video link is a closed DJI system: video goes to DJI goggles, no
 - BECs (multiple, incl. one on the RC car) — 5V servo + logic power, no UBEC purchase.
 - 18650 cells + LiPos — battery packs for the box, built by Aaron.
 - Wire — plenty: 18 AWG 5-conductor + copper strand (CAN-H/L + power + spare in one cable).
+- Switches — high-amp to small and tiny, incl. latching panel-mount types (kill switch covered).
 - Seeed XIAO ESP32S3 Sense — bought Nov 30, $27 with shipping, on its way.
 
 ## AUDIO + SENSORS — the full little robot
