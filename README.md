@@ -13,7 +13,7 @@ The parts dance together instead of one mind controlling every nuance. Each arm,
 1. **The Brain** — an ent (a seed identity) on a Pi vessel, speaking intents. MCP servers are the plumbing: tools the brain calls, not skills the ent keeps.
 2. **The Bus** — CAN twisted pair (primary) plus WiFi/ESP-NOW. Intents go down at 10–50 Hz, telemetry comes back up. 120 Ω terminators, one transceiver per node.
 3. **The Bodies** — the brain moves between vessels: an RC crawler (v0), a cat quadruped, a torso. One brain, many bodies.
-4. **The Nodes** — every appendage is a smart node: a Seeed XIAO ESP32S3 Sense (~$13.90) with 8 MB flash + 8 MB PSRAM, its own camera, microphone, and microSD card. It runs its own closed loops locally — grip force, aim, balance — and announces itself on the bus: *"I'm a grabber arm — here are my tools."*
+4. **The Nodes** — every appendage is a smart node: a Seeed XIAO ESP32S3 Sense (~$18.90) with 8 MB flash + 8 MB PSRAM, its own camera, microphone, and microSD card. It runs its own closed loops locally — grip force, aim, balance — and announces itself on the bus: *"I'm a grabber arm — here are my tools."*
 5. **The Dock** — one standard connection per appendage: mechanical mount + power (5 V logic + servo rail) + data (CAN). Plug in, it announces, the brain learns its skills.
 
 ## The vessels
@@ -50,7 +50,7 @@ Every appendage is one smart node. It uses 1 dock and brings its own Sense brain
 
 | Appendage | Cost | Tools |
 |---|---|---|
-| Sense Head | $18 | `head.track()` · `mic.listen()` · `cam.see()` |
+| Sense Head | $19 | `head.track()` · `mic.listen()` · `cam.see()` |
 | Environment Probe | $25 | `probe.read()` · `probe.log(interval)` |
 | Soil & Sample Probe | $27 | `soil.read()` · `tray.collect(slot)` |
 | ToF Scanner Turret | $34 | `scan.sweep()` · `scan.map()` |
