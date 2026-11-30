@@ -1,0 +1,82 @@
+# Modular Control Box — Parts List v0
+**Date:** Nov 24, 2026 — revised Nov 30, 2026 — Aaron + Ember
+**v0 vehicle:** little RV all-terrain 4x4 (roll-cage chassis)
+**Rule:** raid the bins first. Buy only what's missing.
+
+## RAID THE BINS FIRST — FPV gear that maps to the spec
+
+Aaron's stash: several quadcopters incl. DJI FPV + 2× BetaFPV Pavo20 (2-inch, DJI O3 HD video + DJI control link).
+
+| Pull from the quads | Maps to | Notes |
+|---|---|---|
+| **2-axis camera gimbal** (RC glider head-tracking type) | Steerable, stabilized camera mount | 2 servo channels on the node — pan + tilt. Gives the vessel a steady gaze: look where it's going, stabilize against crawler bumps, track objects. Mount the Pi camera on it. |
+| **Flight controllers** (Pavo20 F4 AIO, DJI FPV FC) | Sensor nodes | Gyro + accel + baro + UARTs. FC joins the CAN bus as a sensor node (tilt/roll/vibration) or talks MSP/MAVLink over UART. Betaflight FCs are the easiest harvest — standard pinouts, USB config. |
+| **Receivers** (ELRS / DJI link via O3) | Radio control input | SBUS out to the box. One wire, 16 channels. |
+| **DJI O3 Air Units** (camera + VTX) | FPV driving view | Gives a live HD driving view to DJI goggles while the vessel drives. See the honest note below — the O3 camera does NOT feed the Pi directly. |
+| **Motors + ESCs** (Pavo20 1103s, 12A AIO ESCs) | Spare drive / small actuators | Small motors suit a gripper, a gimbal, or a tiny secondary vehicle. Not main drive for the 4x4. |
+| **Batteries** (Pavo20 2S, DJI FPV 4S) | Box power / bench testing | 2S is handy for bench-testing the box. 4S runs the crawler side through a UBEC. Check cell health before trusting old packs. |
+| **Frames, standoffs, hardware** | Mounting | Carbon plates and standoffs are perfect box-mounting stock on the roll cage. |
+| **Propellers** | — | Leave them off. This is a ground robot now. |
+
+### Honest note on the DJI O3 Air Units
+The O3 camera + video link is a closed DJI system: video goes to DJI goggles, not to a Pi. Getting the O3's picture into the vessel would take extra hardware and reverse engineering — not a v0 job. Use the O3 for what it's great at: you watch through the goggles while the vessel drives, or while you drive manually. The vessel's own eyes should be a Pi Camera Module or a USB camera (below) — cheap, open, and the Pi reads them natively.
+
+## BUY LIST — v0 box (only what's missing)
+
+| Part | Role | Rough price | Buy if... |
+|---|---|---|---|
+| Seeed XIAO ESP32S3 Sense | Appendage node (car chassis) — auxiliary brain | ~$13.90 | Don't already have one in the bins. |
+| PCA9685 16-ch PWM board | Servo/ESC driver | ~$3 | Not in the bins. |
+| UBEC 5 V / 5 A | Servo power | ~$4–8 | No spare UBEC. |
+| UBEC 5 V / 3 A | Logic power | ~$4 | No spare. |
+| TJA1050 CAN transceiver ×2 | CAN physical layer | ~$2 | Not in the bins. |
+| Twisted pair wire + 120 Ω resistors | CAN bus | ~$2 | — |
+| Kill switch (latching, panel-mount) | Safety | ~$2–3 | Don't have a spare. |
+| Connectors, case, standoffs | Box hardware | ~$5–10 | Raid the quad frames first. |
+| **Typical v0 buy total** | | **~$34–43** | Less if the bins deliver. |
+
+## ALREADY OWNED (no buy)
+
+- Raspberry Pi 4 — vessel / central unit.
+- Little RV 4x4 crawler — v0 vehicle.
+- ESCs, servos, motors — Aaron's existing stock.
+- FPV quads (above) — FCs, receivers, O3 units, batteries, hardware.
+
+## AUDIO + SENSORS — the full little robot
+
+These turn the crawler from a remote-control car into a robot that hears, speaks, and feels its way around. All Pi-side unless noted.
+
+| Part | Role | Rough price |
+|---|---|---|
+| INMP441 I2S MEMS microphone | Ears — vessel hears | ~$2–3 |
+| MAX98357A I2S DAC + amp | Voice — vessel speaks | ~$3 |
+| Small 4 Ω speaker (3 W) | Voice output | ~$2–3 |
+| Pi Camera Module 3 (wide) | Vessel's eyes | ~$25 |
+| — or USB camera | Vessel's eyes (simpler) | ~$10–15 |
+| VL53L0X ToF distance sensor ×2 | Obstacle sense, front + rear | ~$3 each |
+| HC-SR04 ultrasonic | Cheap ranging backup | ~$2 |
+| MPU6050 / BMI270 IMU | Tilt, vibration (if no FC harvested) | ~$2–3 |
+| BN-220 GPS | Position, outdoor nav | ~$10 |
+| INA219 current sensor | Battery + motor load sense | ~$2 |
+| Wheel encoders (magnetic, per axle) | Odometry — how far, how fast | ~$3–5 per wheel |
+
+**Audio path:** mic + amp both run I2S on the Pi — two wires of data, no USB audio dongles needed. The vessel hears through the mic and speaks through the speaker, same as it already does for songs. And every node now carries its own digital mic (Sense), so ears are distributed too — a node can hear its own servos strain. The head node's Sense camera is a second set of eyes, on the node itself.
+
+## PER-APPENDAGE ADD-ONS (future — arm / hand)
+
+| Part | Role | Rough price |
+|---|---|---|
+| Seeed XIAO ESP32S3 Sense | Node brain — 8MB flash + 8MB PSRAM, camera + mic + SD | ~$13.90 |
+| PCA9685 16-ch PWM board | Extra PWM (if >8 servos) | ~$3 |
+| TJA1050 CAN transceiver | Bus join | ~$1 |
+| Force sensors / load cells | Grip + tendon tension sense | ~$3–8 each |
+| **Per appendage** | | **~$18+** |
+
+## ORDER OF WORK
+
+1. **Bin raid** — pull FCs, receivers, batteries, hardware. Test the FCs over USB (Betaflight Configurator) and check battery health.
+2. **Buy the v0 gaps** — whatever the bins didn't cover.
+3. **Build the box** — XIAO ESP32S3 Sense + PCA9685 + UBECs + kill switch on the roll cage.
+4. **Phone UI first** — WiFi manual drive, then autonomous.
+5. **Add the radio + FC sensor node** once the phone loop works.
+6. **Audio + distance sensors** — the robot gets ears, a voice, and obstacle sense.
