@@ -133,6 +133,7 @@ The box takes commands from whichever source is talking, with a fixed priority s
 - **Wireless:** phone over WiFi out of the box; RC radio receiver and flight-controller sensor node as added inputs.
 - **Best Pi (investment pick):** Pi 5 8 GB — PCIe for NVMe (on-board memory + skill cards) and Hailo AI HAT later. v0 still runs on the owned Pi 4.
 - **Node brain (Nov 30):** Seeed XIAO ESP32S3 Sense for every appendage node — arm, leg, head. Each node is an auxiliary brain with its own camera, mic, and SD card, so the central unit's load stays low. Design principle: the parts dance together instead of one mind controlling every nuance.
+- **Control doctrine (Nov 30):** a dance, not a puppet show — see Section 14. The node learns the how, the ent learns the when and why, the central unit keeps time.
 
 ## 13. Skill cards on the bot — the Neo download
 
@@ -145,3 +146,17 @@ The bot carries its skills as cards, built into its on-board memory. Same shape 
 - **Each node carries its own deck too:** the Sense's microSD slot (up to 32GB) means a node's skill cards live on the node itself — its own rings, in its own pocket. A node swapped into a new body brings its learned tricks with it.
 
 This is the Entitrees skill system with a body: skills are portable, provenance-tracked, and versioned — and now they live in the hardware too.
+
+## 14. The control doctrine — a dance, not a puppet show
+
+Three layers, each learning its own thing. Nobody learns the whole dance — everybody learns their part.
+
+- **The node learns the *how*.** The head figures out face tracking on its own little brain: the camera loop, the servo timing, all of it. That trick lives on the node's SD card as a skill card (Section 13). The node owns its craft.
+- **The ent learns the *when and why*.** Over MCP the node announces itself — *"I'm a head, here's what I can do"* — and the ent's rings hold the directing skill: when to ask it to look, what to look at, what it means. The ent never learns servo timing. It learns intent.
+- **The central unit keeps time.** CAN bus, priority (radio > phone > autonomous, Section 11), who's talking when. The conductor, not a puppeteer.
+
+**When a node learns something new,** the new card lands in its deck, the node announces the new tool over MCP, and the ent learns to direct it the same way ents learn anything: watching Aaron use it, trying it in the gym, keeping what works. The head gets better at tracking; the ent gets better at *asking* the head to track.
+
+**The portability falls out for free.** The directing skill lives in the ent's rings, so it survives a vessel move (MCP is the plumbing, not the skill — the skill is the when and why, and that travels with the ent). The node's trick lives on the node's SD card, so it survives a body swap — a head unplugged from the car and plugged into the torso brings its tracking with it.
+
+Entitrees teaches the ent to navigate the appendages and sense from them through MCP. The ent directs; the nodes dance.
