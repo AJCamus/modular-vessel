@@ -25,7 +25,7 @@ The O3 camera + video link is a closed DJI system: video goes to DJI goggles, no
 
 | Part | Role | Rough price | Buy if... |
 |---|---|---|---|
-| Seeed XIAO ESP32S3 Sense | Appendage node (car chassis) — auxiliary brain | ~$13.90 | Don't already have one in the bins. |
+| Seeed XIAO ESP32S3 Sense | Appendage node (car chassis) — auxiliary brain | ~$18.90 | Don't already have one in the bins. |
 | PCA9685 16-ch PWM board | Servo/ESC driver | ~$3 | Not in the bins. |
 | UBEC 5 V / 5 A | Servo power | ~$4–8 | No spare UBEC. |
 | UBEC 5 V / 3 A | Logic power | ~$4 | No spare. |
@@ -33,7 +33,7 @@ The O3 camera + video link is a closed DJI system: video goes to DJI goggles, no
 | Twisted pair wire + 120 Ω resistors | CAN bus | ~$2 | — |
 | Kill switch (latching, panel-mount) | Safety | ~$2–3 | Don't have a spare. |
 | Connectors, case, standoffs | Box hardware | ~$5–10 | Raid the quad frames first. |
-| **Typical v0 buy total** | | **~$34–43** | Less if the bins deliver. |
+| **Typical v0 buy total** | | **~$39–48** | Less if the bins deliver. |
 
 ## ALREADY OWNED (no buy)
 
@@ -66,11 +66,11 @@ These turn the crawler from a remote-control car into a robot that hears, speaks
 
 | Part | Role | Rough price |
 |---|---|---|
-| Seeed XIAO ESP32S3 Sense | Node brain — 8MB flash + 8MB PSRAM, camera + mic + SD | ~$13.90 |
+| Seeed XIAO ESP32S3 Sense | Node brain — 8MB flash + 8MB PSRAM, camera + mic + SD | ~$18.90 |
 | PCA9685 16-ch PWM board | Extra PWM (if >8 servos) | ~$3 |
 | TJA1050 CAN transceiver | Bus join | ~$1 |
 | Force sensors / load cells | Grip + tendon tension sense | ~$3–8 each |
-| **Per appendage** | | **~$18+** |
+| **Per appendage** | | **~$23+** |
 
 ## ORDER OF WORK
 
